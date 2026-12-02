@@ -1,4 +1,4 @@
-﻿# ccaTrack
+# ccaTrack
 Find a CCA, apply, and always know where your application stands.
 
 C304 Cloud App Development · CA1 Frontend Prototype
@@ -55,7 +55,6 @@ Meanwhile, CCA excos manage applicants across scattered forms and apps, which ma
 ## 4. Evidence
 
 - **First-hand experience:** A team member applied to Chinese Ensemble, which replied via Outlook email. Her applications to Student Council and Handball on SnApp have remained at "Requested", with no date, next step or expected reply time shown.
-  *(Insert SnApp screenshot here, with personal details hidden.)*
 - **How CCA sign-ups work at RP today:** students sign up for CCAs through SNApp, RP's student app [3][4], and some CCAs also use their own QR sign-up forms. RP has close to 100 CCAs and over 70 clubs took part in CCA Fiesta 2026 [1][2], so a student who signs up for several CCAs at once has many separate replies to keep track of.
 
 ### References
@@ -69,7 +68,7 @@ Meanwhile, CCA excos manage applicants across scattered forms and apps, which ma
 
 ## 5. Features
 
-**Student: Browse & Apply** *(Person A)*
+**Student: Browse & Apply** *(Xinrui)*
 - CCA directory with all 54 RP CCAs
 - Search by name, filter by category, "Beginner-friendly only" filter
 - Sort by name or by fastest reply time
@@ -79,14 +78,14 @@ Meanwhile, CCA excos manage applicants across scattered forms and apps, which ma
 - Submitting the form adds the application to My Applications straight away, with an expected reply date
 - Applying twice to the same CCA is blocked: the details page shows "Already applied · View status" instead (withdrawn applications can apply again)
 
-**Student: My Applications & Notifications** *(Person B)*
+**Student: My Applications & Notifications** *(May)*
 - My Applications: status, next step and expected reply date for every application, with summary counts, status filter and an overdue warning
 - Application detail: status timeline, submitted answers and withdraw (with confirmation)
 - Notification centre: unread / all filter, mark as read, mark all as read, open the related application
 - Unread notification badge on the navbar
 - A new application also creates a "received" notification
 
-**Exco** *(Person C)*
+**Exco** *(Su)*
 - Applicant list with status filter and "pending too long" alerts
 - Applicant detail with status update and confirmation dialog
 - Updating a status notifies the student
@@ -339,7 +338,61 @@ I asked two classmates to try the CCA directory and details page, then made chan
 
 ## 12. Screenshots
 
-*(Insert screenshots of: CCA directory, filtered results, no-results state, CCA details, form validation errors, submission success, "Already applied" button, My Applications, Application details, Notifications with unread badge, each exco page, and the mobile view)*
+**CCA directory**
+
+![CCA directory](docs/screenshots/01_directory.png)
+
+**Filtered by category (Sports)**
+
+![Filtered by category (Sports)](docs/screenshots/02_filtered.png)
+
+**No-results state**
+
+![No-results state](docs/screenshots/03_no_results.png)
+
+**CCA details**
+
+![CCA details](docs/screenshots/04_cca_detail.png)
+
+**Form validation errors**
+
+![Form validation errors](docs/screenshots/05_form_errors.png)
+
+**Submission success**
+
+![Submission success](docs/screenshots/06_success.png)
+
+**"Already applied" button**
+
+!["Already applied" button](docs/screenshots/07_already_applied.png)
+
+**My Applications**
+
+![My Applications](docs/screenshots/08_my_applications.png)
+
+**Application details with status timeline**
+
+![Application details with status timeline](docs/screenshots/09_application_detail.png)
+
+**Notifications with unread badge**
+
+![Notifications with unread badge](docs/screenshots/10_notifications.png)
+
+**Exco: Applicant List**
+
+![Exco: Applicant List](docs/screenshots/11_exco_applicants.png)
+
+**Exco: Applicant Detail**
+
+![Exco: Applicant Detail](docs/screenshots/12_exco_applicant_detail.png)
+
+**Exco: Manage CCA**
+
+![Exco: Manage CCA](docs/screenshots/13_exco_manage_cca.png)
+
+**Mobile view**
+
+![Mobile view](docs/screenshots/14_mobile.png)
 
 ---
 
