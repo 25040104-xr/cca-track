@@ -1,4 +1,4 @@
-# ccaTrack
+﻿# ccaTrack
 Find a CCA, apply, and always know where your application stands.
 
 C304 Cloud App Development · CA1 Frontend Prototype
@@ -333,7 +333,7 @@ I asked two classmates to try the CCA directory and details page, then made chan
 
 **Repository:** https://github.com/25040104-xr/cca-track (lecturer added as collaborator)
 
-*(Insights screenshot will be added once GitHub updates the Contributors graph.)*
+![GitHub Insights - Contributors](docs/insights.png)
 
 ---
 
