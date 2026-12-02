@@ -56,7 +56,14 @@ Meanwhile, CCA excos manage applicants across scattered forms and apps, which ma
 
 - **First-hand experience:** A team member applied to Chinese Ensemble, which replied via Outlook email. Her applications to Student Council and Handball on SnApp have remained at "Requested", with no date, next step or expected reply time shown.
   *(Insert SnApp screenshot here, with personal details hidden.)*
-- **[Add poll / interview results here, or delete this line.]**
+- **How CCA sign-ups work at RP today:** students sign up for CCAs through SNApp, RP's student app [3][4], and some CCAs also use their own QR sign-up forms. RP has close to 100 CCAs and over 70 clubs took part in CCA Fiesta 2026 [1][2], so a student who signs up for several CCAs at once has many separate replies to keep track of.
+
+### References
+1. Republic Polytechnic. *Co-Curricular Activities (CCAs)*. https://www.rp.edu.sg/beyond-classroom
+2. Republic Polytechnic (21 Apr 2026). *CCA Fiesta kicks off with over 70 clubs showcasing student life at RP*. https://www.rp.edu.sg/news/highlights/cca-fiesta-kicks-off-with-over-70-clubs-showcasing-student-life-at-rp/
+3. Republic Polytechnic. *Mobile Apps (SNApp)*: "sign up for CCAs … in the RP Student Navigation App". https://www.rp.edu.sg/about-us/media/mobile-apps
+4. Apple App Store. *RP SNApp* (app description and student reviews). https://apps.apple.com/sg/app/rp-snapp/id6473505007
+5. First-hand experience of a team member applying to Chinese Ensemble (reply by Outlook email) and to Student Council and Handball on SnApp (status still "Requested" with no date or next step).
 
 ---
 
@@ -181,7 +188,7 @@ src/
 
 ## 8. Mock Data & Planned Backend Entities
 
-Mock data is stored in `src/data/` (`ccas.js`, `applications.js`, `notifications.js`, `students.js`). `stu-01` is the student we pretend is logged in (`data/currentUser.js`), and `TODAY` is fixed to 18 Nov 2026 in `utils/dates.js` so the overdue examples (`app-02`, `app-10`) always show the same way.
+Mock data is stored in `src/data/` (`ccas.js`, `applications.js`, `notifications.js`, `students.js`, `trialSessions.js`). `stu-01` is the student we pretend is logged in (`data/currentUser.js`), and `TODAY` is fixed to 18 Nov 2026 in `utils/dates.js` so the overdue examples (`app-02`, `app-10`) always show the same way.
 
 CCA data is read through `services/ccaService.js` (e.g. `getAllCCAs()`), and applications and notifications through `services/applicationService.js` and `services/notificationService.js`. These functions currently return the mock data. Applications and notifications start from the mock data and are then kept in `App.js` state, so changes made while using the app (applying, withdrawing, marking as read, updating status) show up on every page.
 
@@ -232,7 +239,7 @@ In CA2, the service functions will use `fetch()` to call our backend, pages will
 |---|---|---|---|
 | Xinrui (Leader) | 25040104-xr | A: Browse & Apply | CCADirectoryPage, CCADetailPage, ApplyFormPage, CCACard, CCABanner, Emoji3D, TagList, SearchBar, FilterBar, FormField, ccaService, validation.js, createApplication.js; App.js navigation and shared state, Navbar, App.css design system |
 | May | maypoe82 | B: My Applications | MyApplicationsPage, ApplicationDetailPage, NotificationsPage, ApplicationCard, StatusBadge, StatusTimeline, NotificationItem, applicationService, notificationService, statuses.js, dates.js, mock data (applications, notifications) |
-| Su | [username] | C: Exco Dashboard | ApplicantListPage, ApplicantDetailPage, ManageCCAPage, ApplicantRow, ConfirmDialog, EmptyState, students.js, trialSessions.js |
+| Su | susabelthet | C: Exco Dashboard | ApplicantListPage, ApplicantDetailPage, ManageCCAPage, ApplicantRow, ConfirmDialog, EmptyState, students.js, trialSessions.js |
 
 ### Xinrui: Individual Contribution
 
@@ -284,15 +291,18 @@ I asked two classmates to try the CCA directory and details page, then made chan
 - **Logic and data:** `services/applicationService.js`, `services/notificationService.js`, `utils/statuses.js`, `utils/dates.js`, `data/applications.js`, `data/notifications.js`, `styles/myApplications.css`
 - **Integration:** the "received" notification added in `addApplication` (`App.js`) when a student applies, and the unread badge in `Navbar`
 
-**React concepts used:** state lifted to `App.js` (`applications`, `notifications`) and passed down as props; updating arrays immutably with `map` and spread (withdraw, mark as read); lists rendered with `map`; conditional rendering (empty states, overdue warning, withdraw confirmation, unread badge).
+**React concepts used:** `useState` (filters, withdraw confirmation); state kept in `App.js` (`applications`, `notifications`) and passed down as props, including functions as props (`onSelect`, `onMarkRead`); updating arrays with `map` and spread without changing the old state (withdraw, mark as read); lists rendered with `map` and `key`; `filter` for the status filters and counts; conditional rendering (empty states, overdue warning, withdraw confirmation, unread badge).
 
-**Code explanation video:** *(link)*. Topic: `StatusTimeline`, which shows completed steps from `history` and works out the upcoming steps with `filter`.
+**Code explanation video:** `May_Poe_Khitt_25038034.mp4` (about 3 min, included in my submission zip). Topic: `StatusTimeline`, which shows completed steps from `history` and works out the upcoming steps with `filter`.
 
-**Improvement after testing:** When we tested the whole flow, the student got no notification after applying, and unread updates were only visible on the Notifications page itself. I added `createNotification` to `notificationService.js` and called it in `addApplication` (`App.js`), so every new application adds a "received" notification to state. I also added an unread-count badge to the navbar, calculated from the same state with `countUnread`. While testing I also made the Notifications page safe when an application is missing, and made notifications open with the Enter key. Xin Rui built the saving of new applications and the duplicate check, and I merged my changes with hers.
+**Improvement after testing:** When we tested the whole flow, the student got no notification after applying, and unread updates were only visible on the Notifications page itself. I added `createNotification` to `notificationService.js` and called it in `addApplication` (`App.js`), so every new application adds a "received" notification to state. I also added an unread-count badge to the navbar, calculated from the same state with `countUnread`. While testing I also made the Notifications page safe when an application is missing (it shows a 🔔 instead of crashing). Xin Rui built the saving of new applications and the duplicate check, and I merged my changes with hers.
 
 **Commits / PRs:**
 - [PR #7](https://github.com/25040104-xr/cca-track/pull/7): Part B pages (My Applications, Application Detail, Notifications) and mock data
-- [PR #10](https://github.com/25040104-xr/cca-track/pull/10): improvements after testing (received notification, unread badge, Notifications page fixes, README)
+- [PR #10](https://github.com/25040104-xr/cca-track/pull/10): improvements after testing (received notification, unread badge, Notifications page fix, README)
+- [PR #11](https://github.com/25040104-xr/cca-track/pull/11): removed tests (not in CA1 scope), simplified code to lesson level, left `students.js` for Part C
+
+**AI use:** Claude (AI) helped me test my pages, find bugs, merge my branch with main, and draft this README section. I reviewed all changes and can explain them.
 
 ### Su: Individual Contribution
 
@@ -323,7 +333,7 @@ I asked two classmates to try the CCA directory and details page, then made chan
 
 **Repository:** https://github.com/25040104-xr/cca-track (lecturer added as collaborator)
 
-*(Insert screenshot of GitHub → Insights → Contributors)*
+*(Insights screenshot will be added once GitHub updates the Contributors graph.)*
 
 ---
 
