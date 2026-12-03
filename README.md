@@ -27,11 +27,18 @@ The app opens at `http://localhost:3000`.
 
 ## 2. Problem Statement
 
-After CCA Fiesta, RP students apply to CCAs through different channels, such as QR sign-up forms and SnApp. After applying, students often do not know the status of their application, when they will hear back, or whether they have been rejected. Replies also arrive through different channels (e.g. Outlook email or SnApp), so they are easy to miss.
+After CCA Fiesta, RP students apply to CCAs through different channels, such as QR sign-up forms and SNApp. After applying, students often do not know the status of their application, when they will hear back, or whether they have been rejected. Replies also arrive through different channels (e.g. Outlook email or SNApp), so they are easy to miss.
 
 Meanwhile, CCA excos manage applicants across scattered forms and apps, which makes it hard to follow up on time and keep applicants informed.
 
+This is a real problem at RP's scale: RP has 11,587 full-time diploma students and 73 CCAs [1], and over 70 CCAs recruit at the same CCA Fiesta [2]. Students also tend to miss these replies: 72% of students in one study said they avoid emails from student organisations [3]. And waiting without a date is stressful, because not knowing an outcome is more stressful than knowing it [6]. See section 4 for our own data and the full references.
+
 **ccaTrack** gives students one place to find CCAs, apply, and track every application. It gives excos one place to manage applicants and keep them updated.
+
+**Why a web app?**
+- Students and excos can open it in any browser, on a phone or a laptop, without installing anything.
+- At CCA Fiesta, booths already use QR codes, so a QR code can link students straight to ccaTrack.
+- Students and excos need to see the same, up-to-date application data. A web app with a shared backend (CA2) keeps one record of each application, instead of copies spread across forms, emails and chats.
 
 ---
 
@@ -52,31 +59,86 @@ Meanwhile, CCA excos manage applicants across scattered forms and apps, which ma
 
 ---
 
-## 4. Evidence
+## 4. Evidence & Market Comparison
 
-- **First-hand experience:** A team member applied to Chinese Ensemble, which replied via Outlook email. Her applications to Student Council and Handball on SnApp have remained at "Requested", with no date, next step or expected reply time shown.
-- **How CCA sign-ups work at RP today:** students sign up for CCAs through SNApp, RP's student app [3][4], and some CCAs also use their own QR sign-up forms. RP has close to 100 CCAs and over 70 clubs took part in CCA Fiesta 2026 [1][2], so a student who signs up for several CCAs at once has many separate replies to keep track of.
+### 4.1 Our own data (RP-specific)
+
+- **First-hand experience:** A team member applied to Chinese Ensemble, which replied via Outlook email. Her applications to Student Council and Handball on SNApp have remained at "Requested", with no date, next step or expected reply time shown.
+- **Planned validation:** Before CA2, we will survey RP students on whether they know their CCA application status, whether they were told when to expect a reply, and which channels replies came through. The results will guide which features we improve first.
+
+### 4.2 The scale at RP
+
+| Fact | Source |
+|---|---|
+| RP has **11,587 full-time diploma students** (as at 31 March 2024). | RP Annual Report 2023/24 [1] |
+| RP offers **73 CCAs and 12 Interest Groups**. | RP Annual Report 2023/24 [1] |
+| **Over 70 CCAs** recruited new members at the same event, CCA Fiesta (April 2026). | RP News [2] |
+
+With thousands of students applying to dozens of CCAs in the same week, both students and excos have many applications to keep track of at once.
+
+### 4.3 Supporting research, and the feature each one supports
+
+| Finding | Source | ccaTrack feature |
+|---|---|---|
+| **72%** of students said they avoid emails from student organisations. Email use (12.1%) ranked behind social media (35.2%) and texting (50.2%). (315 students) | Bowling Green State University study, reported by Inside Higher Ed (2016) [3] | **In-app notification centre**: CCA replies do not depend on students reading email |
+| **Nearly three-quarters** of students said they receive too many school communications; several said important updates get lost. (1,188 responses) | Georgia Gwinnett College Student Communications Survey (2026) [4] | **One place for all CCA updates**, with an unread badge |
+| Mobile app inbox messages had an average open rate of **more than 22%**, compared with **5%** for simple push notifications. | Acoustic benchmark study, reported by Marketing Dive (2019) [5] | **Notification centre inside the app** (not just a one-off alert) |
+| Not knowing an outcome is more stressful than knowing it: a **50%** chance of a shock was the most stressful, while 0% and 100% were the least. (45 volunteers) | de Berker et al. (2016), *Nature Communications*, UCL [6] | **Expected reply date** on every application |
+| **59%** of workers said they rarely hear back after applying, and **33%** said they never do. (1,400+ US workers) | Monster poll (2024) [7] | **Status + next step** on every application |
+| Candidates want a "progress bar", but only **4%** said they were given a link to check their status after applying. (183,000+ candidates) | Talent Board 2016 research, reported by LinkedIn (2018) [8] | **Status timeline** for each application |
+| **58%** of candidates expect to hear back within a week or less. (1,500 candidates) | Greenhouse Candidate Experience Report, reported by HR Brew [9] | **Overdue alerts** for excos when the reply date has passed |
+| NUS asks all applicants to list up to four achievements, **co-curricular activities** or similar. | NUS Office of Admissions [10] | CCAs matter for students' futures, so it matters that they get into the right one |
+| MOE: "CCA is an important part of holistic development that contributes to students' mental well-being and resilience." | MOE Parliamentary Reply, 15 Oct 2024 [11] | Same as above |
+
+*Note: [7], [8] and [9] are about job applications, not CCAs. We use them because "apply and never hear back" is well measured for jobs, and it is the same problem students describe with CCAs. Section 4.1 is our RP-specific evidence.*
+
+### 4.4 What already exists, and how ccaTrack is different
+
+| Existing option | What it does well | What is missing for this problem |
+|---|---|---|
+| **RP SNApp** [12] | Official RP app: timetable, CCA sign-up, school events, overseas trips | In our experience, a CCA application stays at "Requested" with no next step or reply date |
+| **QR / Google / Microsoft Forms** | Quick for excos to set up | Students get no status after submitting; each CCA uses its own form |
+| **Outlook email, Telegram, WhatsApp** | Fast messages | Updates are mixed in with other messages and easy to miss (see [3], [4]); nothing keeps a history |
+| **Campus platforms such as CampusGroups** [13] | Club websites, events, ticketing, attendance, email builder | Built for running clubs and events, not for tracking each student's application through to a reply; not used at RP |
+
+**ccaTrack's difference: it covers the gap between applying and hearing back, like a delivery app tracks a parcel.**
+
+1. **A reply date, not just "Requested"**: every application shows its status, next step and *expected reply by* date, calculated from each CCA's typical reply time.
+2. **One timeline for every CCA**: all applications and replies in one place, whichever CCA they are for.
+3. **Accountability for excos**: overdue applicants are flagged and listed first, so nobody is forgotten.
+4. **Every update reaches the student**: an exco status change automatically creates an in-app notification and adds a step to the student's timeline.
+5. **Built for RP's CCA Fiesta**: RP's CCAs and categories, a beginner-friendly filter and a "fastest reply" sort.
 
 ### References
-1. Republic Polytechnic. *Co-Curricular Activities (CCAs)*. https://www.rp.edu.sg/beyond-classroom
-2. Republic Polytechnic (21 Apr 2026). *CCA Fiesta kicks off with over 70 clubs showcasing student life at RP*. https://www.rp.edu.sg/news/highlights/cca-fiesta-kicks-off-with-over-70-clubs-showcasing-student-life-at-rp/
-3. Republic Polytechnic. *Mobile Apps (SNApp)*: "sign up for CCAs … in the RP Student Navigation App". https://www.rp.edu.sg/about-us/media/mobile-apps
-4. Apple App Store. *RP SNApp* (app description and student reviews). https://apps.apple.com/sg/app/rp-snapp/id6473505007
-5. First-hand experience of a team member applying to Chinese Ensemble (reply by Outlook email) and to Student Council and Handball on SnApp (status still "Requested" with no date or next step).
+
+- [1] Republic Polytechnic (2024). *Annual Report 2023/2024: Facts & Figures.* https://www.rp.edu.sg/annual-reports/2023-2024/facts-figures
+- [2] Republic Polytechnic (2026). *CCA Fiesta kicks off with over 70 clubs showcasing student life at RP.* https://www.rp.edu.sg/news/highlights/cca-fiesta-kicks-off-with-over-70-clubs-showcasing-student-life-at-rp/
+- [3] Inside Higher Ed (2016). *Read and Unread* (study of 315 Bowling Green State University students). https://www.insidehighered.com/news/2016/03/02/study-explores-impact-social-media-texting-email-use
+- [4] Georgia Gwinnett College (2026). *Student survey highlights need for smarter, more targeted communication.* https://www.ggc.edu/faculty-and-staff/inside-ggc/student-survey-highlights-need-for-smarter-more-targeted-communication
+- [5] Marketing Dive (2019). *Study: Mobile app inbox messages outperform push notifications.* https://www.marketingdive.com/news/study-mobile-app-inbox-messages-outperform-push-notifications/561447/
+- [6] UCL News (2016). *Uncertainty can cause more stress than inevitable pain.* https://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain
+- [7] Monster (2024). *Job Search Fatigue Poll.* https://www.monster.com/career-advice/research/job-search-fatigue-poll-2024
+- [8] LinkedIn Talent Blog (2018). *5 Insights on How to Improve Your Candidate Experience.* https://business.linkedin.com/talent-solutions/blog/trends-and-research/2018/5-insights-on-how-to-improve-your-candidate-experience
+- [9] HR Brew. *Recruiters ghosting surveys.* https://www.hr-brew.com/stories/recruiters-ghosting-surveys
+- [10] NUS Office of Admissions. *Aptitude-Based Admissions.* https://www.nus.edu.sg/oam/admissions/aptitude-based-admissions
+- [11] Ministry of Education Singapore (2024). *Co-Curricular Activities* (Parliamentary Reply). https://www.moe.gov.sg/news/parliamentary-replies/20241015-co-curricular-activities
+- [12] Republic Polytechnic. *Mobile Apps.* https://www.rp.edu.sg/student/academic-matters/mobile-apps/
+- [13] Ready Education. *CampusGroups.* https://www.readyeducation.com/campusgroups/next-level-student-engagement/
 
 ---
 
 ## 5. Features
 
 **Student: Browse & Apply** *(Xinrui)*
-- CCA directory with all 54 RP CCAs
-- Search by name, filter by category, "Beginner-friendly only" filter
-- Sort by name or by fastest reply time
-- CCA tiles with 3D illustrations, category colours and "vibe" tags
+- CCA directory listing 54 CCAs from RP's CCA page
+- Search CCAs by name, filter by category and show beginner-friendly CCAs only
+- Sort CCAs by name or by fastest reply time
+- "No results" message with a Clear filters button when nothing matches
 - CCA details page: About, What you'll do, training time, commitment, venue and reply time
-- Application form with validation (Singapore phone number, experience level, 20–300 character reason, agreement checkbox); errors clear as the student fixes each field
-- Submitting the form adds the application to My Applications straight away, with an expected reply date
-- Applying twice to the same CCA is blocked: the details page shows "Already applied · View status" instead (withdrawn applications can apply again)
+- Application form with validation: Singapore phone number (8 digits, starting with 6, 8 or 9), experience level, reason (20–300 characters) and agreement checkbox; each error clears as the student fixes that field
+- Submitting the form creates the application with an expected reply date (based on the CCA's reply time) and adds it to My Applications straight away
+- Duplicate applications are blocked: the details page shows "Already applied · View status" and links to the existing application; a withdrawn application can be applied to again
+- "CCA not found" message if a CCA does not exist
 
 **Student: My Applications & Notifications** *(May)*
 - My Applications: status, next step and expected reply date for every application, with summary counts, status filter and an overdue warning
@@ -144,6 +206,7 @@ App                             (page, role, applications, notifications)
 │       ├── Emoji3D
 │       └── StatusBadge
 ├── ApplicationDetailPage       [B]
+│   ├── Emoji3D
 │   ├── StatusBadge
 │   └── StatusTimeline
 ├── NotificationsPage           [B]
@@ -157,14 +220,18 @@ App                             (page, role, applications, notifications)
 │   │   └── StatusBadge
 │   └── EmptyState
 ├── ApplicantDetailPage         [C]
+│   ├── StatusBadge
 │   ├── StatusTimeline
+│   ├── FormField (×3)
 │   └── ConfirmDialog
 └── ManageCCAPage               [C]
-    └── FormField (×n)
+    ├── FormField (×n)
+    ├── ConfirmDialog
+    └── EmptyState
 ```
-
+ 
 **Reusable components:** `SearchBar`, `FilterBar`, `FormField`, `TagList`, `CCABanner`, `Emoji3D`, `StatusBadge`, `StatusTimeline`, `EmptyState`, `ConfirmDialog`
-
+ 
 **Folder structure**
 ```
 src/
@@ -177,14 +244,14 @@ src/
 ├── App.js        page switching + shared state
 └── App.css       shared design system (colours, buttons, status badges, layout)
 ```
-
+ 
 **How data is shared**
 - `applications` and `notifications` are stored as state in `App.js` and passed to pages as props, so every page always sees the same, up-to-date data (lifting state up).
 - The apply form calls `addApplication()` (passed down from `App.js`), which adds the new application and a "received" notification.
 - My Applications, Notifications and the exco pages update the data immutably with `setApplications()` and `setNotifications()` (using `map` and spread).
-
+- The navbar's unread badge is calculated in `App.js` from the same `notifications` state with `countUnread()`.
+ 
 ---
-
 ## 8. Mock Data & Planned Backend Entities
 
 Mock data is stored in `src/data/` (`ccas.js`, `applications.js`, `notifications.js`, `students.js`, `trialSessions.js`). `stu-01` is the student we pretend is logged in (`data/currentUser.js`), and `TODAY` is fixed to 18 Nov 2026 in `utils/dates.js` so the overdue examples (`app-02`, `app-10`) always show the same way.
@@ -236,7 +303,7 @@ In CA2, the service functions will use `fetch()` to call our backend, pages will
 
 | Member | GitHub | Role | Pages / components / features |
 |---|---|---|---|
-| Xinrui (Leader) | 25040104-xr | A: Browse & Apply | CCADirectoryPage, CCADetailPage, ApplyFormPage, CCACard, CCABanner, Emoji3D, TagList, SearchBar, FilterBar, FormField, ccaService, validation.js, createApplication.js; App.js navigation and shared state, Navbar, App.css design system |
+| Xinrui | 25040104-xr | A: Browse & Apply | CCADirectoryPage, CCADetailPage, ApplyFormPage, CCACard, CCABanner, Emoji3D, TagList, SearchBar, FilterBar, FormField, ccaService, validation.js, createApplication.js; App.js navigation and shared state, Navbar, App.css design system |
 | May | maypoe82 | B: My Applications | MyApplicationsPage, ApplicationDetailPage, NotificationsPage, ApplicationCard, StatusBadge, StatusTimeline, NotificationItem, applicationService, notificationService, statuses.js, dates.js, mock data (applications, notifications) |
 | Su | susabelthet | C: Exco Dashboard | ApplicantListPage, ApplicantDetailPage, ManageCCAPage, ApplicantRow, ConfirmDialog, EmptyState, students.js, trialSessions.js |
 
@@ -245,7 +312,7 @@ In CA2, the service functions will use `fetch()` to call our backend, pages will
 **Contribution summary:** I built Part A, the student's browse-and-apply side of the app, and set up the shared structure as team leader:
 - **Pages:** `CCADirectoryPage`, `CCADetailPage`, `ApplyFormPage`
 - **Components:** `CCACard`, `CCABanner`, `Emoji3D`, `TagList`, `SearchBar`, `FilterBar`, `FormField`
-- **Logic and data:** `services/ccaService.js`, `utils/validation.js`, `utils/createApplication.js`, `utils/categoryColors.js`, `data/ccas.js` (all 54 RP CCAs), `data/currentUser.js`
+- **Logic and data:** `services/ccaService.js`, `utils/validation.js`, `utils/createApplication.js`, `utils/categoryColors.js`, `data/ccas.js` (54 CCAs from RP's CCA page), `data/currentUser.js`
 - **Shared structure:** project setup, page navigation and shared state in `App.js` (`navigate`, `addApplication`), `Navbar` with the student / exco switch, and the design system in `App.css`
 - **Integration:** connected the Apply form to the shared application list so new applications appear in My Applications, and blocked duplicate applications
 
@@ -255,32 +322,19 @@ In CA2, the service functions will use `fetch()` to call our backend, pages will
 
 **Improvement notes**
 
-*Main improvement: CCA cards and details page (based on user testing)*
-
-I asked two classmates to try the CCA directory and details page, then made changes based on their feedback.
-
-| Feedback from testers | What I changed | Why |
-|---|---|---|
-| "There's no picture, so I can't get a feel for what the CCA is like." | Added an illustration to every CCA card and the details page (`CCABanner` and `Emoji3D` components), with a colour for each category. Added "vibe" tags such as *Beginner-friendly*, *Competitive* and *Chill* (`TagList` component). | Students choose a CCA based on how it feels, not just its name. Pictures and tags help them scan and compare CCAs quickly. |
-| "The details page doesn't explain what the CCA is about. The description is too short." | Added `about`, `activities` ("What you'll do") and `commitment` fields to the CCA data and showed them on the details page in separate sections. | Students need enough information to decide before applying. This reduces applications to CCAs that turn out not to suit them. |
-
-*Other improvements*
-
 | Issue found | What I changed | Why |
 |---|---|---|
-| Submitted applications did not appear in My Applications. | The form now calls `addApplication()` from `App.js` to add the new application to the shared list, in the same format as `applications.js`. The expected reply date is calculated from the CCA's `responseDays`. | Tracking applications is the main purpose of ccaTrack, so applying and tracking must be connected. |
-| Students could apply to the same CCA more than once. | The details page shows "Already applied · View status", and the form shows a message instead of a second form. Withdrawn applications can apply again. | Prevents duplicate applications for excos and points students to their existing application. |
-| **Bug found while testing:** the page crashed (`Cannot read properties of undefined (reading 'includes')`) when "Beginner-friendly only" was ticked and a CCA had no tags. | Added a fallback so missing tags are treated as an empty list: `const tags = cca.tags \|\| [];` | Data may have missing fields, both in mock data and in the real database in CA2, so the page should not crash. |
-| While testing, I noticed the ↗ arrow on each CCA card looked like a button, but clicking it did nothing. I clicked it myself expecting it to open the CCA. | Removed the arrow. "View details" is now the only clear action on each card. | Elements that look clickable but aren't confuse users. |
-| The mock data only had 21 CCAs and some made-up categories. | Updated the mock data to all 54 CCAs from RP's CCA page, using RP's real category names. | Makes the prototype realistic and gives the filters meaningful results. |
-| On a phone, the navigation bar took up almost half the screen. | Added a ☰ menu for small screens. The CCA grid changes from 4 columns to 3, 2 and 1 depending on screen size. | Students usually browse CCAs on their phones, for example at CCA Fiesta. |
-| Students could not quickly find CCAs that suit beginners or that reply quickly. | Added a "Beginner-friendly only" filter and a "Fastest reply first" sort option. | Many applicants are new students, and reply time is the main problem ccaTrack solves. |
-| Team review: the first design looked generic, like a template. | Redesigned the UI based on reference designs, with a centred heading, bright category tiles and 3D illustrations. Chose orange for energy and determination and blue for focus and trust. | A distinctive design makes the app feel friendly and trustworthy to students. |
-| Some code used React features we had not learned yet (`useEffect`, Promises). | Simplified the pages to read data directly from the service functions, keeping the service layer for CA2. | Every team member should be able to explain all the code. `useEffect` and `fetch()` will be added in CA2. |
+| Submitted applications did not appear in My Applications. | The form now calls `addApplication()` from `App.js`, using the same format as `applications.js`, with an expected reply date from the CCA's `responseDays`. | Applying and tracking must be connected; that is the main purpose of ccaTrack. |
+| Students could apply to the same CCA more than once. | The details page shows "Already applied · View status" and the form blocks a second application. Withdrawn applications can apply again. | Prevents duplicate applications for excos and points students to their existing one. |
+| **Bug:** the page crashed when "Beginner-friendly only" was ticked and a CCA had no tags. | Missing tags are now treated as an empty list: `const tags = cca.tags \|\| [];` | Real data in CA2 may have missing fields, so the page should not crash. |
+| On a phone, the navigation bar took up almost half the screen. | Added a ☰ menu for small screens, and the CCA grid changes from 4 columns to 3, 2 and 1. | Students often browse CCAs on their phones, e.g. at CCA Fiesta. |
 
 **Commits / PRs:**
-- [PR #9](https://github.com/25040104-xr/cca-track/pull/9): connect the Apply form to My Applications and block duplicate applications
-- *(add your other PR links here, e.g. project setup, CCA directory, details page, apply form, UI redesign, ccaTrack rename)*
+- [PR #1](https://github.com/25040104-xr/cca-track/pull/1): CCA mock data, service, CCACard and directory page
+- [PR #3](https://github.com/25040104-xr/cca-track/pull/3): application form with validation *(the feature explained in my video)*
+- [PR #9](https://github.com/25040104-xr/cca-track/pull/9): connect the Apply form to My Applications and block duplicate applications *(improvement after testing)*
+
+**AI use:** Claude (AI) helped me plan the app structure and page flow, suggested and explained parts of the code, helped me find and fix bugs, simplify code to what we learned in class.
 
 ### May: Individual Contribution
 
@@ -290,18 +344,34 @@ I asked two classmates to try the CCA directory and details page, then made chan
 - **Logic and data:** `services/applicationService.js`, `services/notificationService.js`, `utils/statuses.js`, `utils/dates.js`, `data/applications.js`, `data/notifications.js`, `styles/myApplications.css`
 - **Integration:** the "received" notification added in `addApplication` (`App.js`) when a student applies, and the unread badge in `Navbar`
 
-**React concepts used:** `useState` (filters, withdraw confirmation); state kept in `App.js` (`applications`, `notifications`) and passed down as props, including functions as props (`onSelect`, `onMarkRead`); updating arrays with `map` and spread without changing the old state (withdraw, mark as read); lists rendered with `map` and `key`; `filter` for the status filters and counts; conditional rendering (empty states, overdue warning, withdraw confirmation, unread badge).
+**React concepts used:** `useState` (status filters, All / Unread filter, withdraw confirmation); state kept in `App.js` (`applications`, `notifications`) and passed down as props, including functions as props (`onSelect`, `onMarkRead`, `onOpen`); updating arrays with `map` and spread without changing the old state (withdraw, mark as read); lists rendered with `map` and `key`; `filter` for the status filters, counts and upcoming timeline steps; conditional rendering with `&&` and ternaries (empty states, overdue warning, withdraw confirmation, unread badge, "Now" tag).
 
 **Code explanation video:** `May_Poe_Khitt_25038034.mp4` (about 3 min, included in my submission zip). Topic: `StatusTimeline`, which shows completed steps from `history` and works out the upcoming steps with `filter`.
 
-**Improvement after testing:** When we tested the whole flow, the student got no notification after applying, and unread updates were only visible on the Notifications page itself. I added `createNotification` to `notificationService.js` and called it in `addApplication` (`App.js`), so every new application adds a "received" notification to state. I also added an unread-count badge to the navbar, calculated from the same state with `countUnread`. While testing I also made the Notifications page safe when an application is missing (it shows a 🔔 instead of crashing). Xin Rui built the saving of new applications and the duplicate check, and I merged my changes with hers.
+**Improvement notes**
+
+*Main improvement: notifications after applying (based on testing the whole flow)*
+
+| Issue found | What I changed | Why |
+|---|---|---|
+| When we tested the whole flow, the student got no notification after applying. | Added `createNotification` to `notificationService.js` and called it in `addApplication` (`App.js`), so every new application adds a "received" notification with the expected reply date. | Students should get confirmation that their application was received and know when to expect a reply. |
+| Unread updates could only be seen by opening the Notifications page. | Added an unread-count badge to the navbar, calculated from the same state with `countUnread`. | Students can see new updates from any page without checking Notifications every time. |
+
+*Other improvements*
+
+| Issue found | What I changed | Why |
+|---|---|---|
+| Bug found while testing: the Notifications page could crash if a notification's application could not be found. | `getCCAOfNotification` returns `null` when the application is missing, and `NotificationItem` shows a 🔔 instead. | Data may have missing records, both in mock data and in the real database in CA2, so the page should not crash. |
+| An application id that does not exist made the detail page break. | `ApplicationDetailPage` shows "Sorry, this application could not be found" with a button back to My Applications. | Gives the student a clear way back instead of a blank or broken page. |
+| Some of my code used things we had not learned yet, and there were test files outside CA1 scope. | Removed the tests and simplified the code to what we learned in class (PR #11). | Every team member should be able to explain all the code. |
 
 **Commits / PRs:**
 - [PR #7](https://github.com/25040104-xr/cca-track/pull/7): Part B pages (My Applications, Application Detail, Notifications) and mock data
-- [PR #10](https://github.com/25040104-xr/cca-track/pull/10): improvements after testing (received notification, unread badge, Notifications page fix, README)
+- [PR #10](https://github.com/25040104-xr/cca-track/pull/10): improvements after testing (received notification, unread badge, Notifications page fix)
 - [PR #11](https://github.com/25040104-xr/cca-track/pull/11): removed tests (not in CA1 scope), simplified code to lesson level, left `students.js` for Part C
+- [PR #14](https://github.com/25040104-xr/cca-track/pull/14), [PR #15](https://github.com/25040104-xr/cca-track/pull/15), [PR #16](https://github.com/25040104-xr/cca-track/pull/16): README references, GitHub Insights screenshot, team names and app screenshots
 
-**AI use:** Claude (AI) helped me test my pages, find bugs, merge my branch with main, and draft this README section. I reviewed all changes and can explain them.
+**AI use:** Claude (AI) helped me test my pages, find bugs, merge my branch, draft this README section and the References, and prepare slides and speaker notes for my video. I reviewed everything, wrote the final script in my own words, and can explain all of my code.
 
 ### Su: Individual Contribution
 
@@ -313,18 +383,20 @@ I asked two classmates to try the CCA directory and details page, then made chan
 
 **React concepts used:** state for filters, form values, errors and the confirm dialog; controlled forms with one `handleChange` for every field; validation that returns an `errors` object; updating arrays immutably with `map`, `filter` and spread; passing functions as props (`onSelect`, `onConfirm`, `onCancel`, `navigate`); lists rendered with `map`; conditional rendering (overdue alerts, empty states, reply date field only for in-progress statuses, confirm dialog, success messages).
 
-**Code explanation video:** *(link)*. Topic: how `ApplicantDetailPage` validates the status form, asks for confirmation with `ConfirmDialog`, then updates the application and notifies the student.
+**Code explanation video:** `Su_Sabel_Thet_StudentID.mp4` (about 3 min, included in my submission zip). Topic: how `ApplicantDetailPage` validates the status form, asks for confirmation with `ConfirmDialog`, then updates the application and notifies the student.
 
 **Improvement notes**
 
 | Issue found | What I changed | Why |
 |---|---|---|
+| While testing, I picked a past date for a reply date and it was accepted. The app uses a fixed date (18 Nov 2026) as "today", so dates that were already past in real life still counted as future. The date picker also let me choose any old date and only showed an error after submitting. | Added `min={TODAY}` to both date inputs so earlier dates are greyed out, and a hint showing which date the prototype treats as today. Kept the validation check as well. | Excos should not be able to give students a reply date that has already passed, and the hint removes the confusion about which date counts as today. |
 | While testing the Applicants page, overdue applicants were mixed in with everyone else, so I had to scroll to find the urgent ones. | Sorted the list so overdue applicants always appear at the top, using `sort` with `isOverdue()`. | "Pending too long" is the main thing excos need to act on, so it should be the first thing they see. |
 | The text, number and date inputs on my exco pages looked plain and small next to the styled dropdowns, and didn't turn red on errors. | Added styles in `exco.css` so these inputs match the rest of the form, including the blue focus outline and the red error border. | Consistent fields look more professional and make errors easier to notice. |
-| While testing, I picked a past date for a reply date and it was accepted. The app uses a fixed date (18 Nov 2026) as "today", so dates that were already past in real life still counted as future. The date picker also let me choose any old date and only showed an error after submitting. | Added `min={TODAY}` to both date inputs so earlier dates are greyed out, and a hint showing which date the prototype treats as today. Kept the validation check as well. | Excos should not be able to give students a reply date that has already passed, and the hint removes the confusion about which date counts as today. |
 
 **Commits / PRs:**
-- [PR #13](https://github.com/25040104-xr/cca-track/pull/13): Part C exco pages (Applicant List, Applicant Detail, Manage CCA)
+- [PR #13](https://github.com/25040104-xr/cca-track/pull/13): Part C exco pages (Applicant List, Applicant Detail, Manage CCA), plus the improvements above
+
+**AI use:** Claude (AI) guided me step by step while building Part C, suggested code, and helped me test and explain it. I tested every page myself, fixed the issues I found, and can explain all the code.
 
 ---
 
@@ -398,7 +470,7 @@ I asked two classmates to try the CCA directory and details page, then made chan
 
 ## 13. AI Use & Credits
 
-We used Claude to help brainstorm and refine our problem statement, plan the page flow, data entities and API endpoints, explain React concepts and the Git workflow.
+We used Claude (AI) to help brainstorm and refine our problem statement, plan the page flow, data entities and API endpoints, explain React concepts and the Git workflow, suggest and explain code, test the app and find bugs, and draft parts of this README. We reviewed and tested all AI-assisted work, and each member can explain the code in their own part.
 
 **Credits**
 - 3D illustrations: [Microsoft Fluent Emoji 3D](https://github.com/microsoft/fluentui-emoji) (MIT licence), loaded via the jsDelivr CDN
