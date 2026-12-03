@@ -232,7 +232,7 @@ In CA2, the service functions will use `fetch()` to call our backend, pages will
 |---|---|---|---|
 | Xinrui (Leader) | 25040104-xr | A: Browse & Apply | CCADirectoryPage, CCADetailPage, ApplyFormPage, CCACard, CCABanner, Emoji3D, TagList, SearchBar, FilterBar, FormField, ccaService, validation.js, createApplication.js; App.js navigation and shared state, Navbar, App.css design system |
 | May | maypoe82 | B: My Applications | MyApplicationsPage, ApplicationDetailPage, NotificationsPage, ApplicationCard, StatusBadge, StatusTimeline, NotificationItem, applicationService, notificationService, statuses.js, dates.js, mock data (applications, notifications) |
-| Su | [username] | C: Exco Dashboard | ApplicantListPage, ApplicantDetailPage, ManageCCAPage, ApplicantRow, ConfirmDialog, EmptyState, students.js, trialSessions.js |
+| Su | [susabelthet] | C: Exco Dashboard | ApplicantListPage, ApplicantDetailPage, ManageCCAPage, ApplicantRow, ConfirmDialog, EmptyState, students.js, trialSessions.js |
 
 ### Xinrui: Individual Contribution
 
